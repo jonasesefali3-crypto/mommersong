@@ -55,6 +55,38 @@
     from{transform:translateY(0)}
     to{transform:translateY(-12px)}
   }
+  #list{
+  	display: none;
+  }
+  #list li p{
+  	font-weight: 800;
+    line-height:1.05;
+    text-transform:uppercase;
+    background: linear-gradient(to right, red, yellow);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  #play-list button{
+  	border-radius: 40%;
+  	background: linear-gradient(to top, #F2C200, #ff2e88);
+  	margin-top: 70px;
+  	color: #ff2e88;
+  	font-size: 20px;
+  	width: 80px;
+  	height: 40px;
+    background:rgba(255,255,255,0.2);
+    border:1px solid rgba(255,255,255,0.18);
+    backdrop-filter:blur(14px);
+    transition: 0.5s ease;
+  }
+    #play-list button:hover{
+    	background: linear-gradient(to top, #F2C200, #ff2e88);
+    	color: darkblue;
+	  	width: 85px;
+	  	height: 45px;    	
+    }
+
 
   /* LIKE BUTTON - TOP LEFT CORNER */
   #like-box{
@@ -144,7 +176,7 @@
     margin-top:30px;
     width:100%;
     max-width:520px;
-    background:rgba(255,255,255,0.10);
+    background:rgba(255,255,255,0);
     border:1px solid rgba(255,255,255,0.18);
     backdrop-filter:blur(14px);
     border-radius:20px;
@@ -270,7 +302,7 @@
         <p id="one">a</p><p id="two">b</p><p id="three">c</p><p id="four">d</p><p id="five">e</p>
       </div>
       <div>
-        <h4>Central Cee — Mom</h4>
+        <h4 id="current">Central Cee — Mom</h4>
         <p class="status"><span class="dot"></span> <span id="status-text">Currently playing...</span></p>
       </div>
     </div>
@@ -279,15 +311,67 @@
     <p class="hint">Tap to pause / play</p>
   </div>
 
-  <p class="footer">Made with ❤️ • For Entertainment</p>
+  <div id="play-list">
+  	<button onclick="stream()">stream</button>
+  </div>
 
-  <audio id="audio" autoplay loop>
+ <div id="list">
+	<li onclick="play('Choose_Your_Curse_-_Egyptian_Pharaoh__Lyrics_(128k).mp3')"><p>choose your curse</p></li>
+	<li onclick="play('Egyptian_Pharaoh_SA_-_iKuwe(128k).mp3')"><p>piano chill house</p><source src="" type="audio/mpeg"></li>
+	<li onclick="play('Takeoff_-_MG_Music_SA(128k).mp3')"><p>we ride the plane to happiness</p><source src="" type="audio/mpeg"></li>
+	<li onclick="play('Kuyenyukela_-_Dj_Obza___Bongo_Beats_Ft_indlovukazi__Rock_Lee_s_Absolute_Touch_(128k).mp3')"><p>Dj obza remake</p><source src="" type="audio/mpeg"></li>
+	<li onclick="play('World_Revisit__Remake_(128k).mp3')"><p>voices of the ansestors</p><source src="" type="audio/mpeg"></li>
+	<li onclick="play('Fly_away_-_MG_Music_SA___Amapiano(128k).mp3')"><p>fly higher that usual..</p><source src="" type="audio/mpeg"></li>
+</div>
+
+
+  <p class="footer">Made with ❤️ by Sefali • For Entertainment</p>
+
+  <audio id="audio" style="display: none;" controls autoplay>
     <source src="CENTRAL_CEE_-_MOM___SON___Official_Audio_2026__(128k).mp3" type="audio/mpeg">
   </audio>
 </div>
-
 <script>
   // --- MUSIC ---
+
+  function play(songFile){
+  	let audio = document.getElementById('audio');
+  	let list = document.getElementById('list');
+  	let music = document.getElementById('my-music');
+  	let current = document.getElementById('current');
+
+  	list.style.display = "none";
+  	audio.src = songFile;
+  	audio.load();
+  	audio.play();
+  	current.textContent = "nowplaying" + songFile;
+  }
+
+
+  function stream(){
+  	let audio = document.getElementById('audio');
+  	let list = document.getElementById('list');
+  	let music = document.getElementById('my-music');
+
+  	list.style.display = "flex";
+  	list.style.flexDirection = "column";
+  	list.style.justifyContent = "center";
+  	list.style.alignItems = "center";
+  	list.style.gap = "20px";
+  	list.style.left = "50";
+  	list.style.right = "50";
+  	list.style.top = "40px";
+  	list.style.position = "fixed";
+  	list.style.height = "80vh";
+  	list.style.width = "400px";
+  	list.style.overflow = "hidden";
+  	list.style.borderRadius = "30px";
+  	list.style.background = "rgba(255,255,255,0.2)";
+  	list.style.border = "1px solid rgba(255,255,255,0.18)";
+  	list.style.backdropFilter = "blur(14px)";
+  }
+
+
   var song = document.getElementById('audio');
   var btn = document.getElementById('on');
   var bars = document.getElementById('musicp');
