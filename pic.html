@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+	<style>
+		#my-music{position: relative;overflow: hidden}
+		#my-music::before{
+				 content: "";
+				  position: absolute;
+				  bottom: 0;
+				  left: 0;
+				  width: 100%;
+				  height: 250px;
+				  background: linear-gradient(to right, #F2C200, #0A1931);
+				  border-top-left-radius: 50%;
+				  border-top-right-radius: 50%;
+				  animation: curveInside 3s ease-in-out infinite;
+				}	
+		#track{display: grid; grid-template-columns: 1fr 1fr;gap: 10px}
+		#song-play{margin-top: 500px; margin-left: -350px;}
+		#one{animation: grow1 0.4s infinite;}
+		#two{animation: grow2 0.4s infinite;}
+		#three{animation: grow3 0.4s infinite;}
+		#four{animation: grow4 0.4s infinite;}
+		#five{animation: grow5 0.4s infinite;}
+		@keyframes grow1{0%{height: 20px;}25%{height: 30px;}50%{height: 40px;}75%{height: 30px;}100%{height: 20px}}
+		@keyframes grow2{0%{height: 30px;}25%{height: 35px;}50%{height: 40px;}75%{height: 35px;}100%{height: 30px}}
+		@keyframes grow3{0%{height: 60px;}25%{height: 45px;}50%{height: 30px;}75%{height: 45px;}100%{height: 60px}}
+		@keyframes grow4{0%{height: 40px;}25%{height: 35px;}50%{height: 30px;}75%{height: 35px;}100%{height: 30px}}
+		@keyframes grow5{0%{height: 20px;}25%{height: 30px;}50%{height: 40px;}75%{height: 30px;}100%{height: 20px}}
+		@media(max-width: 768px){
+			#my-music{height: 200vh;width: 100%;margin-left: -400px; margin-top: 200px;margin-bottom: 200px;}
+		}
+		@media(max-width: 425px){
+			#my-music{background: linear-gradient(rgba(0,0,0,0.6),rgba(200,200,200,0.8)),url(self.jpeg);height: 100vh;width: 100%;margin-left: -400px; margin-top: 800px;margin-bottom: 800px; background-position: 100% center;}
+		}
+	</style>
+</head>
+<body>
+	<div id="my-music" style="background: linear-gradient(rgba(0,0,0,0.6),rgba(200,200,200,0.8)),url(self.jpeg); background-repeat: none; background-size: cover; height: 400vh; margin: 100px;margin-top: 400px;margin-bottom: 400px; display: flex; flex-direction:column;align-items: center; border: solid darkblue,20px; box-shadow: 30px 30px 30px black;">
+		<div id="song-play">
+		<h1 style="text-transform: uppercase; background: linear-gradient(to right,rgba(200,0,100,1),yellow);-webkit-background-clip:text;background-clip: text;color: transparent;font-weight: bold; text-decoration: underline;">mommer i am your little boy</h1>
+		<nav id="track" >
+			<div id="musicp" style="display: flex; flex-direction: row; gap: 10px;transform: rotate(180deg);height: 80px;">
+			<p id="one" style="background: black; height: 20px;">a</p><p id="two" style="background: black; height: 30px;">b</p><p id="three" style="background: black; height: 60px;">c</p><p id="four" style="background: black; height: 40px;">d</p><p id="five" style="background: black; height: 20px;">e</p>
+			</div>
+			<div style="height: 60px;">
+				<h4 style="text-transform: uppercase; background: linear-gradient(to right,rgba(200,100,0,1),yellow);-webkit-background-clip:text;background-clip: text;color: transparent;font-weight: bold;">central cee mom</h4>
+				<p style="margin-top: -20px;color: white;">currently playing...</p>
+			</div>
+		</nav>
+	
+		</div>
+		<div><button id="on" onclick="on()" style="background: linear-gradient(to right,rgba(200,100,0,1),yellow); margin-left: -400px;">🔇</button></div>
+<audio id="audio" autoplay loop controls style="display:none;">
+  <source src="CENTRAL_CEE_-_MOM___SON___Official_Audio_2026__(128k).mp3" type="audio/mpeg">
+</audio>
+	</div>
+
+<script>
+  var song = document.getElementById('audio');
+  var btn = document.getElementById('on');
+  var isPlaying = false;
+
+  btn.addEventListener('click', function(){
+    if(isPlaying == false){
+      song.play();
+      btn.innerHTML = "🔇";
+      isPlaying = true;
+    } else {
+      song.pause();
+      btn.innerHTML = "🔉";
+      isPlaying = false;
+    }
+  });
+
+</script></body>
+</html>
